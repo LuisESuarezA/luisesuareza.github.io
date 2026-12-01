@@ -27,13 +27,13 @@ const darkMode = window.matchMedia("(prefers-color-scheme: dark)").matches;
 const themes = {
   light: {
     name: "light",
-    color: "#45413C",
-    background: "#F5F2E8",
+    color: "#0f172a",
+    background: "#f1f5f9",
   },
   dark: {
     name: "dark",
-    color: "#FBFDFF",
-    background: "#27272A",
+    color: "#e2e8f0",
+    background: "#0b1220",
   },
 };
 

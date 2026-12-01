@@ -36,16 +36,20 @@ export const Loading = styled.div`
 export const Title = styled.div`
   display: inline-block;
   margin: 0 auto;
-  font-family: "Permanent Marker";
+  font-family: var(--font-display);
   text-align: center;
+
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    margin-bottom: 0.35rem;
+  }
 
   .underline {
     height: 0.25rem;
-    width: 75%;
+    width: 55%;
     min-width: 3rem;
     border-radius: 0.25rem;
-    background: var(--clr-primary-5);
-    margin: 0 auto 1.5rem auto;
+    margin: 0 auto 0.5rem auto;
     background: ${({ theme }) =>
       theme.name === "light"
         ? "linear-gradient(to left, var(--primary-light), var(--primary-dark))"

@@ -1,6 +1,6 @@
 {
-  "short_name": "Portfolio",
-  "name": "My GitHub Portfolio",
+  "short_name": "Luis Suarez",
+  "name": "Luis Eduardo Suarez Arroyo | Data Scientist",
   "icons": [
     {
       "src": "favicon.ico",
@@ -26,6 +26,6 @@
   ],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0d9488",
+  "background_color": "#f1f5f9"
 }

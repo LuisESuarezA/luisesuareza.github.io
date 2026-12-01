@@ -1,9 +1,10 @@
 import React from "react";
 import { useAppContext } from "../appContext";
-// Data
-import { formspreeUrl } from "../data";
-// Components
+import { formspreeUrl, profile } from "../data";
 import { Alert, Button, Form, Spinner } from "react-bootstrap";
+
+const isFormConfigured =
+  formspreeUrl && !formspreeUrl.includes("YourEndpoint");
 
 export default function ContactForm() {
   const [isValidated, setIsValidated] = React.useState(false);
@@ -11,7 +12,7 @@ export default function ContactForm() {
   const [success, setSuccess] = React.useState(false);
   const [danger, setDanger] = React.useState(false);
   const [dangerMessage, setDangerMessage] = React.useState(null);
-  const { theme } = useAppContext();
+  const { theme, t } = useAppContext();
 
   async function postData(data) {
     const response = await fetch(formspreeUrl, {
@@ -66,57 +67,74 @@ export default function ContactForm() {
     }
   }
 
+  if (!isFormConfigured) {
+    return (
+      <div>
+        <p className="mb-3">{t.contact.emailCta}</p>
+        <Button
+          as="a"
+          href={`mailto:${profile.email}?subject=Portfolio%20inquiry`}
+          size="lg"
+          variant={theme === "light" ? "outline-dark" : "outline-light"}
+        >
+          {t.contact.emailButton} {profile.email}
+        </Button>
+      </div>
+    );
+  }
+
   return (
     <>
       <Form noValidate validated={isValidated} onSubmit={handleSubmit}>
         <Form.Group className="mx-auto mb-3 form-group" controlId="name">
-          <Form.Label>Name</Form.Label>
-          <Form.Control required type="text" placeholder="Your name" />
+          <Form.Label>{t.contact.name}</Form.Label>
+          <Form.Control required type="text" placeholder={t.contact.namePlaceholder} />
           <Form.Control.Feedback type="invalid">
-            <h5>Name must be at least one character.</h5>
+            <h5>{t.contact.nameInvalid}</h5>
           </Form.Control.Feedback>
         </Form.Group>
         <Form.Group className="mx-auto mb-3 form-group" controlId="email">
-          <Form.Label>Email address</Form.Label>
+          <Form.Label>{t.contact.email}</Form.Label>
           <Form.Control
             required
             pattern="^([a-zA-Z0-9_\-\.]+)@([a-zA-Z0-9_\-\.]+)\.([a-zA-Z]{2,5})$"
-            placeholder="someone@something.com"
+            placeholder={t.contact.emailPlaceholder}
           />
           <Form.Control.Feedback type="invalid">
-            <h5>Please enter a valid email.</h5>
+            <h5>{t.contact.emailInvalid}</h5>
           </Form.Control.Feedback>
         </Form.Group>
         <Form.Group className="mx-auto mb-3 form-group" controlId="message">
-          <Form.Label>Message</Form.Label>
-          <Form.Control required as="textarea" placeholder="Your message..." />
+          <Form.Label>{t.contact.message}</Form.Label>
+          <Form.Control
+            required
+            as="textarea"
+            placeholder={t.contact.messagePlaceholder}
+          />
           <Form.Control.Feedback type="invalid">
-            <h5>Please provide a valid message.</h5>
+            <h5>{t.contact.messageInvalid}</h5>
           </Form.Control.Feedback>
         </Form.Group>
         <Form.Group className="mx-auto text-center form-group">
-          {formspreeUrl && (
-            <Button
-              size="lg"
-              variant={theme === "light" ? "outline-dark" : "outline-light"}
-              type="submit"
-              disabled={isProcessing}
-              className="my-4"
-            >
-              Submit{" "}
-              {isProcessing && (
-                <Spinner animation="border" variant="success" size="sm" />
-              )}
-            </Button>
-          )}
-
+          <Button
+            size="lg"
+            variant={theme === "light" ? "outline-dark" : "outline-light"}
+            type="submit"
+            disabled={isProcessing}
+            className="my-4"
+          >
+            {t.contact.submit}{" "}
+            {isProcessing && (
+              <Spinner animation="border" variant="success" size="sm" />
+            )}
+          </Button>
           <Alert
             show={success}
             variant="success"
             onClose={() => setSuccess(false)}
             dismissible
           >
-            <Alert.Heading>Success! I will contact you soon.</Alert.Heading>
+            <Alert.Heading>{t.contact.success}</Alert.Heading>
           </Alert>
           <Alert
             show={danger}
@@ -125,11 +143,6 @@ export default function ContactForm() {
             dismissible
           >
             <Alert.Heading>{dangerMessage}</Alert.Heading>
-          </Alert>
-          <Alert show={!formspreeUrl} variant="danger">
-            <Alert.Heading>
-              You must provide a valid formspree url in data.js
-            </Alert.Heading>
           </Alert>
         </Form.Group>
       </Form>

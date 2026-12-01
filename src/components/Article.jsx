@@ -1,66 +1,89 @@
-// Article.jsx
-
 import React from "react";
 import styled from "styled-components";
 import { Element } from "react-scroll";
 import { Container, Row, Col } from "react-bootstrap";
 import { Title } from "./globalStyledComponents";
+import { useAppContext } from "../appContext";
 
 const StyledArticle = styled.section`
-  /* Add your styles for the Article section */
-  /* Example styles: */
-  padding: 4rem 0;
-  background-color: ${({ theme }) => theme.background};
-  color: ${({ theme }) => theme.color};
-  text-align: center; /* Center the text */
+  .article-card {
+    max-width: 720px;
+    margin: 0 auto;
+    text-align: left;
+    padding: 1.5rem;
+    border-radius: var(--radius);
+    border: var(--border);
+    background: var(--surface);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+  }
 
-  .block {
-    /* Add styles for the blocks with images and links */
-    margin-bottom: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .article-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-soft);
+  }
 
-    img {
-      /* Style for the images */
-      max-width: 100%;
-      height: auto;
-      border-radius: 8px;
-      /* Outline the image block in the shape of a square */
-      border: 2px solid ${({ theme }) => theme.color};
-      margin-bottom: 1rem;
-    }
+  .article-card img {
+    width: 100%;
+    max-height: 220px;
+    object-fit: contain;
+    border-radius: 0.5rem;
+    margin-bottom: 1rem;
+    background: ${({ theme }) =>
+      theme.name === "light" ? "#f8fafc" : "#0f172a"};
+  }
 
-    a {
-      /* Style for the article links */
-      color: var(--primary);
-      text-decoration: none;
+  .article-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+  }
 
-      &:hover {
-        text-decoration: underline;
-      }
-    }
+  .article-card p {
+    opacity: 0.85;
+    margin-bottom: 1rem;
+  }
+
+  .article-card a {
+    color: var(--primary);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .article-card a:hover {
+    text-decoration: underline;
   }
 `;
 
 const Article = () => {
+  const { t } = useAppContext();
+
   return (
     <Element name="Article" id="article">
       <StyledArticle className="section">
         <Container>
-          <Title>
-            <h2>Blog</h2>
-            <div className="underline"></div>
-          </Title>
-          {/* Add your content here */}
+          <div className="d-flex justify-content-center mb-4">
+            <Title>
+              <h2>{t.writing.title}</h2>
+              <div className="underline"></div>
+            </Title>
+          </div>
           <Row>
             <Col>
-              <h3>Ransomware y la computacion cuantica</h3>
-              <p>Un artículo sobre la computación cuántica como una herramienta para luchar contra el ransomware.</p>
-              <div className="block">
-                <img src="https://nordvpn.com/wp-content/uploads/blog-featured-ransomware-2.svg" alt="Article 1" />
-                <a href="https://www.linkedin.com/pulse/ransomware-y-la-computaci%2525C3%2525B3n-cu%2525C3%2525A1ntica-luis-eduardo-suarez-arroyo-v4tbe%3FtrackingId=QlO7CAJfTKiajCaLKohbKQ%253D%253D/?trackingId=QlO7CAJfTKiajCaLKohbKQ%3D%3D">Read Article</a>
-              </div>
+              <article className="article-card">
+                <img
+                  src="https://nordvpn.com/wp-content/uploads/blog-featured-ransomware-2.svg"
+                  alt={t.writing.articleTitle}
+                  loading="lazy"
+                />
+                <h3>{t.writing.articleTitle}</h3>
+                <p>{t.writing.articleDescription}</p>
+                <a
+                  href="https://www.linkedin.com/pulse/ransomware-y-la-computaci%C3%B3n-cu%C3%A1ntica-luis-eduardo-suarez-arroyo-v4tbe"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t.writing.readMore}
+                </a>
+              </article>
             </Col>
           </Row>
         </Container>

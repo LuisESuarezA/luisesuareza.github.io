@@ -3,9 +3,7 @@ import { useSelector } from "react-redux";
 import { selectData as homeData } from "../pages/homeSlice";
 import { selectData, selectError, selectIsLoading } from "./allProjectsSlice";
 import styled from "styled-components";
-// Icons
 import { Icon } from "@iconify/react";
-// Components
 import {
   Col,
   Container,
@@ -21,6 +19,8 @@ import {
 } from "../components/globalStyledComponents";
 import StyledCard from "../components/StyledCard";
 import Footer from "../components/Footer";
+import { useAppContext } from "../appContext";
+import { profile } from "../data";
 
 const StyledSection = styled.section`
   min-height: calc(100vh - var(--min-footer-height) - var(--nav-height));
@@ -49,12 +49,26 @@ export default function AllProjects() {
   const error = useSelector(selectError);
   const data = useSelector(selectData);
   const { name } = useSelector(homeData);
+  const { t } = useAppContext();
+
+  const projectDisplay = React.useCallback(
+    (repo) => {
+      const meta = t.projects.featured[repo.name] || {};
+      return {
+        ...repo,
+        title: meta.title || repo.name,
+        description: meta.description || repo.description,
+        tags: meta.tags || [],
+      };
+    },
+    [t]
+  );
 
   React.useEffect(
     function () {
-      document.title = `${name} | All Projects`;
+      document.title = `${profile.fullName || name} | ${t.allProjectsPage.title}`;
     },
-    [name]
+    [name, t]
   );
 
   React.useEffect(
@@ -115,7 +129,6 @@ export default function AllProjects() {
 
   React.useEffect(
     function () {
-      // Anytime the search input changes set the active page back to 1
       setActivePage(1);
     },
     [searchInput]
@@ -129,7 +142,7 @@ export default function AllProjects() {
             <Container className="d-flex">
               <Title>
                 <h2>
-                  All <Icon icon="mdi:github" /> Projects
+                  {t.allProjectsPage.title} <Icon icon="mdi:github" />
                 </h2>
                 <div className="underline"></div>
               </Title>
@@ -148,7 +161,7 @@ export default function AllProjects() {
             <Container className="d-flex">
               <Title>
                 <h2>
-                  All <Icon icon="mdi:github" /> Projects
+                  {t.allProjectsPage.title} <Icon icon="mdi:github" />
                 </h2>
                 <div className="underline"></div>
               </Title>
@@ -167,7 +180,7 @@ export default function AllProjects() {
             <Container className="d-flex">
               <Title>
                 <h2>
-                  All <Icon icon="mdi:github" /> Projects
+                  {t.allProjectsPage.title} <Icon icon="mdi:github" />
                 </h2>
                 <div className="underline"></div>
               </Title>
@@ -178,7 +191,7 @@ export default function AllProjects() {
                   <Icon icon="ic:round-search" />
                 </InputGroup.Text>
                 <FormControl
-                  placeholder="Project name"
+                  placeholder={t.allProjectsPage.search}
                   aria-label="Search projects"
                   aria-describedby="search"
                   onChange={(e) => setSearchInput(e.currentTarget.value)}
@@ -190,47 +203,32 @@ export default function AllProjects() {
                 lg={3}
                 className="g-4 justify-content-center row"
               >
-                {searchInput.length > 0
-                  ? filteredResults.map(function ({
-                      id,
-                      image,
-                      name,
-                      description,
-                      html_url,
-                      homepage,
-                    }) {
-                      return (
-                        <Col key={id}>
-                          <StyledCard
-                            image={image}
-                            name={name}
-                            description={description}
-                            url={html_url}
-                            demo={homepage}
-                          />
-                        </Col>
-                      );
-                    })
-                  : filteredResults.map(function ({
-                      id,
-                      image,
-                      name,
-                      description,
-                      html_url,
-                      homepage,
-                    }) {
-                      return (
-                        <Col key={id}>
-                          <StyledCard
-                            image={image}
-                            name={name}
-                            description={description}
-                            url={html_url}
-                            demo={homepage}
-                          />
-                        </Col>
-                      );
-                    })}
+                {filteredResults.map((repo) => {
+                  const {
+                    id,
+                    image,
+                    name: repoName,
+                    title,
+                    description,
+                    html_url,
+                    homepage,
+                    tags,
+                  } = projectDisplay(repo);
+
+                  return (
+                    <Col key={id}>
+                      <StyledCard
+                        image={image}
+                        name={repoName}
+                        title={title}
+                        description={description}
+                        url={html_url}
+                        demo={homepage}
+                        tags={tags}
+                      />
+                    </Col>
+                  );
+                })}
               </Row>
               <Container className="d-flex justify-content-center mt-4">
                 {pageItems.length <= 2 ? (

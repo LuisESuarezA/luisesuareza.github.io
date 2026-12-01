@@ -4,16 +4,11 @@ import { useAppContext } from "../appContext";
 import { Link as ScrollLink } from "react-scroll";
 import { Link, useLocation } from "react-router-dom";
 import styled from "styled-components";
-// Icons
 import { Icon } from "@iconify/react";
-// Components
 import { Container, Nav, Navbar } from "react-bootstrap";
-// Images
 import Logo from "./defaultNavLogo.svg";
 
-// #region styled-components
 const StyledSwitch = styled.label`
-  /* Slider pill */
   display: flex;
   width: 3.2rem;
   font-size: 1.5rem;
@@ -21,14 +16,12 @@ const StyledSwitch = styled.label`
   transition: var(--transition);
   border: 2px solid;
 
-  /* Hide defualt checkbox */
   input[type="checkbox"] {
     height: 0;
     width: 0;
     opacity: 0;
   }
 
-  /* Move span when checked */
   input[type="checkbox"]:checked + div {
     transform: translateX(100%);
   }
@@ -38,6 +31,24 @@ const StyledSwitch = styled.label`
     justify-content: center;
     align-items: center;
     transition: var(--transition);
+  }
+`;
+
+const LangToggle = styled.button`
+  border: 1px solid ${({ theme }) => theme.color};
+  background: transparent;
+  color: ${({ theme }) => theme.color};
+  border-radius: 0.4rem;
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  padding: 0.35rem 0.55rem;
+  margin-right: 0.75rem;
+  transition: var(--transition);
+
+  &:hover {
+    border-color: var(--primary);
+    color: var(--primary);
   }
 `;
 
@@ -65,9 +76,7 @@ function ThemeToggle() {
     </StyledSwitch>
   );
 }
-// #endregion
 
-// #region component
 const propTypes = {
   Logo: PropTypes.node.isRequired,
 };
@@ -77,23 +86,30 @@ const defaultProps = {
 };
 
 export default function NavBar({ Logo }) {
-  const { theme, isExpanded, closeExpanded, toggleExpanded } = useAppContext();
+  const {
+    theme,
+    isExpanded,
+    closeExpanded,
+    toggleExpanded,
+    lang,
+    setLanguage,
+    t,
+  } = useAppContext();
   const { pathname } = useLocation();
+
   const navLinks = {
     routes: [
-      { id: "1R", name: "Home", route: "/" },
-      { id: "2R", name: "All Projects", route: "/All-Projects" },
+      { id: "1R", name: t.nav.home, route: "/" },
+      { id: "2R", name: t.nav.allProjects, route: "/All-Projects" },
     ],
     to: [
-      { id: "1T", name: "Home", to: "Home" },
-      { id: "2T", name: "About Me", to: "About" },
-      { id: "3T", name: "Skills", to: "Skills" },
-      { id: "7T", name: "Interests", to: "Interests" },
-      { id: "4T", name: "Projects", to: "Projects" },
-      { id: "6T", name: "Blog", to: "Article" },
-      { id: "5T", name: "Contact", to: "Contact" }
-      
-      
+      { id: "1T", name: t.nav.home, to: "Home" },
+      { id: "2T", name: t.nav.about, to: "About" },
+      { id: "3T", name: t.nav.experience, to: "Experience" },
+      { id: "4T", name: t.nav.education, to: "Education" },
+      { id: "5T", name: t.nav.skills, to: "Skills" },
+      { id: "6T", name: t.nav.projects, to: "Projects" },
+      { id: "7T", name: t.nav.contact, to: "Contact" },
     ],
   };
 
@@ -126,40 +142,46 @@ export default function NavBar({ Logo }) {
           <Navbar.Collapse id="responsive-navbar-nav">
             <Nav navbarScroll className="me-auto">
               {pathname === "/"
-                ? navLinks.to.map((el) => {
-                    return (
-                      <Nav.Item key={el.id}>
-                        <ScrollLink
-                          to={el.to}
-                          spy={true}
-                          activeClass="active"
-                          className="nav-link"
-                          onClick={closeExpanded}
-                        >
-                          {el.name}
-                        </ScrollLink>
-                      </Nav.Item>
-                    );
-                  })
-                : navLinks.routes.map((el) => {
-                    return (
-                      <Nav.Item key={el.id}>
-                        <Link
-                          to={el.route}
-                          className={
-                            pathname === el.route
-                              ? "nav-link active"
-                              : "nav-link"
-                          }
-                          onClick={closeExpanded}
-                        >
-                          {el.name}
-                        </Link>
-                      </Nav.Item>
-                    );
-                  })}
+                ? navLinks.to.map((el) => (
+                    <Nav.Item key={el.id}>
+                      <ScrollLink
+                        to={el.to}
+                        spy={true}
+                        activeClass="active"
+                        className="nav-link"
+                        onClick={closeExpanded}
+                      >
+                        {el.name}
+                      </ScrollLink>
+                    </Nav.Item>
+                  ))
+                : navLinks.routes.map((el) => (
+                    <Nav.Item key={el.id}>
+                      <Link
+                        to={el.route}
+                        className={
+                          pathname === el.route
+                            ? "nav-link active"
+                            : "nav-link"
+                        }
+                        onClick={closeExpanded}
+                      >
+                        {el.name}
+                      </Link>
+                    </Nav.Item>
+                  ))}
             </Nav>
-            <Nav>
+            <Nav className="align-items-lg-center flex-row gap-2 ms-lg-2 mt-3 mt-lg-0">
+              <LangToggle
+                type="button"
+                aria-label={lang === "en" ? "Cambiar a español" : "Switch to English"}
+                onClick={() => {
+                  setLanguage(lang === "en" ? "es" : "en");
+                  closeExpanded();
+                }}
+              >
+                {lang === "en" ? "ES" : "EN"}
+              </LangToggle>
               <ThemeToggle />
             </Nav>
           </Navbar.Collapse>
@@ -171,4 +193,3 @@ export default function NavBar({ Logo }) {
 
 NavBar.propTypes = propTypes;
 NavBar.defaultProps = defaultProps;
-// #endregion

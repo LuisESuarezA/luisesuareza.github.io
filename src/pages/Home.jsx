@@ -1,9 +1,10 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import { selectData } from "../pages/homeSlice";
-// Components
+import { selectData } from "./homeSlice";
 import Hero from "../components/Hero";
 import AboutMe from "../components/AboutMe";
+import Experience from "../components/Experience";
+import Education from "../components/Education";
 import Skills from "../components/Skills";
 import Projects from "../components/Projects";
 import Contact from "../components/Contact";
@@ -11,15 +12,18 @@ import { BackToTop } from "../components/globalStyledComponents";
 import Footer from "../components/Footer";
 import Article from "../components/Article";
 import Interests from "../components/Interests";
+import { profile } from "../data";
+import { useAppContext } from "../appContext";
 
 export default function Home() {
   const { name } = useSelector(selectData);
+  const { t } = useAppContext();
 
   React.useEffect(
     function () {
-      document.title = `${name} | Portfolio`;
+      document.title = `${profile.fullName || name} | ${t.documentTitle}`;
     },
-    [name]
+    [name, t]
   );
 
   return (
@@ -27,9 +31,11 @@ export default function Home() {
       <Hero />
       <main>
         <AboutMe />
+        <Experience />
+        <Education />
         <Skills />
-        <Interests />
         <Projects />
+        <Interests />
         <Article />
         <Contact />
       </main>
